@@ -1,0 +1,5 @@
+target,group,n,spearman
+band_gap,all,769,0.637559082253897
+band_gap,zero,599,0.40017682760006923
+band_gap,positive,170,0.2779428557470949
+formation_energy_per_atom,all,769,0.4486792648995998

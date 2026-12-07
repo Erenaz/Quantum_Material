@@ -1,0 +1,17 @@
+name: qm-submission
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10.21
+  - numpy=2.2.6
+  - pandas=2.3.3
+  - scipy=1.15.2
+  - scikit-learn=1.7.2
+  - pytorch=2.13.0
+  - matplotlib-base=3.10.9
+  - nbconvert-core=7.17.1
+  - ipykernel=7.3.0
+  - mp-api=0.45.13
+  - emmet-core=0.85.1
+  - pymatgen=2025.10.7
+  - matminer=0.9.3

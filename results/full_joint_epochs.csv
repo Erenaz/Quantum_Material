@@ -1,0 +1,14 @@
+model,seed,epoch
+band_gap,42,20
+band_gap,43,65
+band_gap,44,34
+band_gap,45,65
+band_gap,46,32
+formation_energy_per_atom,42,113
+formation_energy_per_atom,43,115
+formation_energy_per_atom,44,149
+formation_energy_per_atom,45,94
+formation_energy_per_atom,46,125
+joint,42,45
+joint,43,65
+joint,44,99

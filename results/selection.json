@@ -1,0 +1,48 @@
+{
+  "versions": {
+    "python": "3.10.21",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "sklearn": "1.7.2",
+    "scipy": "1.15.2",
+    "torch": "2.13.0",
+    "device": "cpu"
+  },
+  "split_seed": 42,
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "ensemble_seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "ridge_alpha": {
+    "band_gap": 0.1,
+    "formation_energy_per_atom": 0.01
+  },
+  "validation_winners": {
+    "band_gap": [
+      "ridge",
+      80
+    ],
+    "formation_energy_per_atom": [
+      "full",
+      141
+    ]
+  },
+  "selected_reduced": {
+    "band_gap": [
+      "ridge",
+      80
+    ],
+    "formation_energy_per_atom": [
+      "ridge",
+      80
+    ]
+  }
+}
