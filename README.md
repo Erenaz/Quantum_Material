@@ -56,7 +56,7 @@ Each takes `--data-dir` and `--output-dir`. Defaults are `data/` and `runs/stabl
 
 ## Reproduction
 
-Run the following commands from the directory containing `01_Notebook.ipynb`, [regression.py](script/regression.py) and [fetchdata.py](script/fetchdata.py). The CPU analysis was tested in the course 290A environment. To prepare a separate environment using the tested direct package versions, run:
+Run the following commands from the project root, where `01_Notebook.ipynb` and the `script/` directory are located. The CPU analysis was tested in the course 290A environment. To prepare a separate environment using the tested direct package versions, run:
 
 ```bash
 conda env create -f environment.yml
