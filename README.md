@@ -34,6 +34,14 @@ Adding 345 unstable training materials lowered unstable-test RMSE for both prope
 | [Joint versus dedicated](figures/joint_vs_dedicated.png) | Sharing the network increased formation-energy test RMSE for each of three matched seeds. |
 | [Effect of adding unstable training materials](figures/expanded_cohorts.png) | Each point is one initialization on the same split. Δ test RMSE is RMSE with stable + unstable training minus RMSE with stable-only training. Negative values indicate improvement. Both properties improved on the unstable cohort at all three seeds. The stable band-gap change crosses zero across seeds. |
 
+## Project scripts
+
+| Entry point | Purpose |
+|---|---|
+| [execution/run.sh](execution/run.sh) | Executes the full analysis in a fresh kernel using the local caches and writes the notebook, figures and result tables. |
+| [fetchdata.py](fetchdata.py) | Acquires and featurizes materials. The snapshot command below recreates the expanded input. |
+| [regression.py](regression.py) | Provides the matched network training and prediction functions imported by the notebook. |
+
 ## Reproduction
 
 Run the following commands from the directory containing `01_Notebook.ipynb`, [regression.py](regression.py) and [fetchdata.py](fetchdata.py). The CPU analysis was tested in the course 290A environment. To prepare a separate environment using the tested direct package versions, run:
@@ -51,7 +59,7 @@ The [environment specification](environment.yml) uses conda-forge package versio
 **Execute from both caches (offline).** This regenerates the notebook outputs, figures and result files, including the local split manifests and ID-level predictions under `results/`.
 
 ```bash
-OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.kernel_name=aisci290a --ExecutePreprocessor.timeout=-1 01_Notebook.ipynb
+bash execution/run.sh
 ```
 
 **Acquire the unstable input (network).** With the stable input in place and the unstable cache absent from `data/`, run:
