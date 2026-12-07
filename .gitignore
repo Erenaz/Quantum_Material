@@ -44,3 +44,6 @@ __pycache__/
 !/figures/uncertainty_band_gap.png
 !/figures/uncertainty_formation_energy_per_atom.png
 !/figures/uncertainty_quartiles.png
+
+# Standalone numerical reproductions, including material-level predictions.
+/runs/

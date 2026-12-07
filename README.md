@@ -22,7 +22,7 @@ Adding 345 unstable training materials lowered unstable-test RMSE for both prope
 | Independent rankings and smaller MLPs | §§9 and 11. [Named descriptors](results/rankings.csv), [validation errors, sizes and epochs by seed](results/feature_seed_metrics.csv), [paired test comparisons](results/matched_comparisons.csv). |
 | Five independent ensemble members | §§10–12. Score the member mean and estimate disagreement with sample variance. [Quartile MAE and counts](results/uncertainty_bins.csv) and [rank correlations](results/uncertainty_correlations.csv). |
 | Joint versus dedicated networks | §13. [Matched MAE, RMSE and paired variation](results/joint_vs_single.csv). |
-| Extend acquisition and compare stable/unstable training populations | Modified [fetchdata.py](fetchdata.py) and §14. [Cohort audit](results/cohort_audit.csv), [absolute MAE and RMSE by seed](results/expanded_seed_metrics.csv), [paired changes by cohort and seed](results/expanded_seed_deltas.csv). |
+| Extend acquisition and compare stable/unstable training populations | Modified [fetchdata.py](script/fetchdata.py) and §14. [Cohort audit](results/cohort_audit.csv), [absolute MAE and RMSE by seed](results/expanded_seed_metrics.csv), [paired changes by cohort and seed](results/expanded_seed_deltas.csv). |
 
 ## Figures
 
@@ -38,13 +38,25 @@ Adding 345 unstable training materials lowered unstable-test RMSE for both prope
 
 | Entry point | Purpose |
 |---|---|
-| [execution/run.sh](execution/run.sh) | Executes the full analysis in a fresh kernel using the local caches and writes the notebook, figures and result tables. |
-| [fetchdata.py](fetchdata.py) | Acquires and featurizes materials. The snapshot command below recreates the expanded input. |
-| [regression.py](regression.py) | Provides the matched network training and prediction functions imported by the notebook. |
+| [execution/run.sh](execution/run.sh) | Launches a numerical experiment, data acquisition, or the full executed notebook. |
+| [script/train_stable.py](script/train_stable.py) | Fits baselines, ranked subsets, five-member ensembles, and the two-output network. Saves stable validation and test results. |
+| [script/train_expanded.py](script/train_expanded.py) | Fits both training populations at three matched seeds and saves cohort metrics and paired predictions. |
+| [script/benchmark_data.py](script/benchmark_data.py) and [script/metrics.py](script/metrics.py) | Load trusted caches, construct formula-grouped partitions, transform inputs and calculate errors and ensemble diagnostics. |
+| [fetchdata.py](script/fetchdata.py) | Acquires and featurizes materials. The snapshot command below recreates the expanded input. |
+| [regression.py](script/regression.py) | Provides the matched network training and prediction functions imported by the notebook. |
+
+The numerical commands run directly in Python using the active environment. From the project root:
+
+```bash
+bash execution/run.sh stable
+bash execution/run.sh expanded
+```
+
+Each takes `--data-dir` and `--output-dir`. Defaults are `data/` and `runs/stable/` or `runs/expanded/`. The expanded command refits the stable comparators itself, so either command can run independently. The notebook command below also renders the figures and interpretations.
 
 ## Reproduction
 
-Run the following commands from the directory containing `01_Notebook.ipynb`, [regression.py](regression.py) and [fetchdata.py](fetchdata.py). The CPU analysis was tested in the course 290A environment. To prepare a separate environment using the tested direct package versions, run:
+Run the following commands from the directory containing `01_Notebook.ipynb`, [regression.py](script/regression.py) and [fetchdata.py](script/fetchdata.py). The CPU analysis was tested in the course 290A environment. To prepare a separate environment using the tested direct package versions, run:
 
 ```bash
 conda env create -f environment.yml
@@ -65,7 +77,7 @@ bash execution/run.sh
 **Acquire the unstable input (network).** With the stable input in place and the unstable cache absent from `data/`, run:
 
 ```bash
-python fetchdata.py --source snapshot --population unstable --cap 500 --output-dir data
+bash execution/run.sh fetch --source snapshot --population unstable --cap 500 --output-dir data
 ```
 
 To replay the acquisition alongside existing caches, substitute a fresh directory such as `new_data` for `data`. The script streams the official [MP public snapshot](https://docs.materialsproject.org/downloading-data/aws-opendata) for release 2024-11-14 and selects a seed-42 reservoir of 500 qualifying unary/binary records. It writes the feature cache and a sibling provenance JSON. A snapshot replay reproduced all 500 ordered IDs, labels, targets and descriptor values. The alternative API route reads its key from the environment and queries the current database. Obtain the original stable cache through the course materials to reproduce the reported comparison.
