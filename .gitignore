@@ -47,3 +47,6 @@ __pycache__/
 
 # Standalone numerical reproductions, including material-level predictions.
 /runs/
+
+# Original presentation recording retained locally.
+/Presentation/Quantum Material.mov

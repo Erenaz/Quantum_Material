@@ -4,7 +4,7 @@ Can composition and bulk structure predict Materials Project calculated **band g
 
 ## Presentation
 
-[Download the Quantum Materials presentation video (MOV, 10:12)](Presentation/Quantum%20Material.mov).
+[Download the Quantum Materials presentation video (MP4, 10:12)](Presentation/Quantum%20Material.mp4).
 
 ## Results
 
