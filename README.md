@@ -2,6 +2,10 @@
 
 Can composition and bulk structure predict Materials Project calculated **band gap (eV)** and **formation energy per atom (eV/atom)**? The [executed notebook](01_Notebook.ipynb) follows 5,141 stable unary and binary materials from the descriptor audit to formula-grouped validation and held-out evaluation. The expansion adds 500 unstable materials from a historical snapshot.
 
+## Presentation
+
+[Download the Quantum Materials presentation video (MOV, 10:12)](Presentation/Quantum%20Material.mov).
+
 ## Results
 
 | Comparison | Band gap | Formation energy per atom |
